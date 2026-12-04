@@ -81,31 +81,19 @@
 
 
     <!-- ===================================================================
-         ANNOUNCEMENT BOX  (currently HIDDEN)
-         ---------------------------------------------------------------
-         To SHOW it:
-           1. Delete the two comment-marker lines that wrap the <section>
-              below: the one just above it and the one just under it.
-           2. Replace the Arabic text in data-ar="..." AND the visible text
-              next to it with your announcement.
-           3. Replace the English text in data-en="..." (shown when the
-              visitor switches to EN).
-         To HIDE it again: put the comment markers back.
-         Tip: keep the visible text identical to data-ar, because the
-         language switcher re-writes it from the data-en / data-ar values.
+         ANNOUNCEMENT BOX
+         It is filled automatically from the admin site (Clinics page >
+         Announcement). While the admin's text is empty the box stays hidden.
+         Nothing to edit here.
          ==================================================================== -->
-		 
-    <!--
-
-    <section class="announcement-box" role="alert" aria-live="polite">
+    <section class="announcement-box" id="announcementBox" role="alert" aria-live="polite" hidden>
       <span class="announcement-icon" aria-hidden="true">&#9888;</span>
       <div class="announcement-body">
         <strong class="announcement-title" data-en="Announcement" data-ar="تنبيه">تنبيه</strong>
-        <p class="announcement-text" data-en="Write your English announcement here." data-ar="اكتب نص الإعلان هنا.">اكتب نص الإعلان هنا.</p>
+        <p class="announcement-text" id="announcementText" style="white-space: pre-wrap;"></p>
       </div>
     </section>
-   -->
-   
+
     <section class="clinic-hero" aria-labelledby="heroTitle">
       <div class="hero-head">
         <h1 id="heroTitle" data-en="Clinic reservations" data-ar="حجوزات العيادات">حجوزات العيادات</h1>
@@ -635,6 +623,26 @@
         }
       } catch (e) { /* footer simply stays empty */ }
     })();
+
+    /* ── Announcement box: text comes from the admin site via the same backend ── */
+    const announcementBox = $('announcementBox');
+    const announcementText = $('announcementText');
+    const ANNOUNCEMENT_REFRESH_MS = 120000;
+    let announcementAt = 0;
+
+    function loadAnnouncement() {
+      announcementAt = Date.now();
+      withRetry(() => jsonp({ action: 'getAnnouncement' })).then(response => {
+        const text = response && response.ok && typeof response.text === 'string' ? response.text.trim() : '';
+        announcementText.textContent = text;          // textContent: admin text can never inject HTML
+        if (text) announcementBox.removeAttribute('hidden');
+        else announcementBox.setAttribute('hidden', '');
+      }).catch(() => { /* backend unreachable: keep whatever is shown */ });
+    }
+    loadAnnouncement();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && Date.now() - announcementAt > ANNOUNCEMENT_REFRESH_MS) loadAnnouncement();
+    });
 
     window.addEventListener('portal-language-change', () => {
       paintStatus();
