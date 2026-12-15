@@ -46,16 +46,60 @@
     })();
   </script>
   <style>
-    /* Title row: heading on one side, orientation-document download on the other. */
-    .hero-head { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: justify; justify-content: space-between; flex-wrap: wrap; }
-    .hero-head h1 { margin-right: 16px; }
-    html[dir="rtl"] .hero-head h1 { margin-right: 0; margin-left: 16px; }
-    .hero-doc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 6px 0; padding: 0 22px; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 10px; background: rgba(255, 255, 255, 0.12); color: #ffffff; font-size: 1rem; font-weight: 800; text-decoration: none; touch-action: manipulation; }
-    @media (hover: hover) { .hero-doc-btn:hover { background: rgba(255, 255, 255, 0.24); } }
-    .hero-doc-btn:active { transform: translateY(1px); }
-    .hero-doc-btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
-    @media (max-width: 560px) { .hero-doc-btn { width: 100%; } }
-    .hero-doc-btn[hidden] { display: none !important; }
+    /* Orientation document button — placed at the top of the footer (modern layout). */
+    .footer-doc {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 12px 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      margin-bottom: 12px;
+    }
+    html[data-theme="dark"] .footer-doc {
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+    .footer-doc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 2px solid #0066b3;
+      border-radius: 10px;
+      background: #0066b3;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      touch-action: manipulation;
+      box-shadow: 0 2px 8px rgba(0, 102, 179, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+    @media (hover: hover) {
+      .footer-doc-btn:hover {
+        background: #005299;
+        border-color: #005299;
+        box-shadow: 0 4px 12px rgba(0, 102, 179, 0.35);
+      }
+    }
+    .footer-doc-btn:active { transform: translateY(1px); }
+    .footer-doc-btn:focus-visible {
+      outline: 3px solid #0066b3;
+      outline-offset: 3px;
+    }
+    html[data-theme="dark"] .footer-doc-btn {
+      background: #1a8cd8;
+      border-color: #1a8cd8;
+      box-shadow: 0 2px 8px rgba(26, 140, 216, 0.3);
+    }
+    html[data-theme="dark"] .footer-doc-btn:hover {
+      background: #1590e0;
+      border-color: #1590e0;
+    }
+    @media (max-width: 560px) {
+      .footer-doc-btn { width: 100%; max-width: 320px; }
+    }
   </style>
 </head>
 <body>
@@ -97,8 +141,6 @@
     <section class="clinic-hero" aria-labelledby="heroTitle">
       <div class="hero-head">
         <h1 id="heroTitle" data-en="Clinic reservations" data-ar="حجوزات العيادات">حجوزات العيادات</h1>
-        <!-- Orientation-document button is HIDDEN. To show it again, delete the word  hidden  from the next line. -->
-        <a class="hero-doc-btn" href="https://drive.google.com/uc?export=download&amp;id=1z6rtJutWPIbnsQlBJMzIQ8M-s9zOlXao" target="_blank" rel="noopener noreferrer" download data-en="Download orientation document" data-ar="تحميل وثيقة التعارف">تحميل وثيقة التعارف</a>
       </div>
       <p data-en="Book a visit to one of the clinics, or look up a reservation you already made." data-ar="احجز موعدًا في إحدى العيادات، أو استعلم عن حجز سجلته من قبل.">احجز موعدًا في إحدى العيادات، أو استعلم عن حجز سجلته من قبل.</p>
       <div class="hero-action">
@@ -145,6 +187,10 @@
 
   <footer class="portal-footer">
     <div class="footer-content">
+      <!-- Orientation document — top of footer (modern websites place secondary downloads here) -->
+      <div class="footer-doc">
+        <a class="footer-doc-btn" href="https://drive.google.com/uc?export=download&amp;id=1z6rtJutWPIbnsQlBJMzIQ8M-s9zOlXao" target="_blank" rel="noopener noreferrer" download data-en="Download orientation document" data-ar="تحميل وثيقة التعارف">تحميل وثيقة التعارف</a>
+      </div>
       <div class="footer-info">
         <span>اعداد ادارة الموارد البشرية بشركة مصرللطيران للخدمات الجوية</span>
       </div>
